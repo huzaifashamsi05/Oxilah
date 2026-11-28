@@ -1,36 +1,83 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Oxilah — Enterprise ERP & Custom Software Marketing Site
 
-## Getting Started
+The marketing website for Oxilah, an enterprise ERP and custom-software development studio. Built with Next.js and a heavily animated, 3D-accented UI to make the pitch — "one platform, every department, total control" — feel as polished as the product it's selling.
 
-First, run the development server:
+![Next.js](https://img.shields.io/badge/Next.js_14-000000?style=flat-square&logo=next.js&logoColor=white)
+![React](https://img.shields.io/badge/React-000000?style=flat-square&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-000000?style=flat-square&logo=typescript&logoColor=3178C6)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-000000?style=flat-square&logo=tailwindcss&logoColor=38BDF8)
+![Three.js](https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=three.js&logoColor=white)
+![Framer Motion](https://img.shields.io/badge/Framer_Motion-000000?style=flat-square&logo=framer&logoColor=0055FF)
+[![Live Site](https://img.shields.io/badge/Live_Site-000000?style=flat-square&logo=netlify&logoColor=00C7B7)](https://oxilah.netlify.app)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+**Live site:** https://oxilah.netlify.app
+
+## Pages
+
+- **Home** — hero with a `react-three-fiber` 3D scene, services preview, process section, testimonials, final CTA
+- **About** — company story, vision & values, milestones timeline, team grid
+- **Services** — services grid and detailed breakdown
+- **ERP Services** — dedicated ERP pitch: hero (with its own 3D scene), module breakdown, industry use-cases, platform comparison, integrations, spotlight
+- **Contact** — contact form wired to a server-side API route that emails the submission via Resend
+
+## Features
+
+- Interactive 3D hero scenes (`@react-three/fiber` + `@react-three/drei` + `three`) on both the Home and ERP Services pages
+- Scroll-triggered and staggered entrance animations throughout, built with Framer Motion and GSAP
+- A custom cursor, an animated loading screen, and a scroll-progress indicator as global UI chrome (`components/ui/`)
+- A working contact form: `POST /api/contact` validates the submission server-side and sends it as a formatted HTML email via the Resend API
+- Fully responsive layout with a mobile fallback that skips the 3D scene below a width breakpoint
+
+## Tech stack
+
+Next.js 14 (App Router) · React 18 · TypeScript · Tailwind CSS · Framer Motion · GSAP · Three.js / React Three Fiber · Resend (transactional email)
+
+## Project structure
+
+```
+oxilah/
+├── app/
+│   ├── page.tsx              # Home
+│   ├── about/page.tsx
+│   ├── services/page.tsx
+│   ├── erp-services/page.tsx
+│   ├── contact/page.tsx
+│   ├── api/contact/route.ts  # Resend-backed contact form handler
+│   └── layout.tsx            # Fonts, navbar/footer, loading screen, cursor, scroll progress
+├── components/
+│   ├── layout/                # Navbar, Footer
+│   ├── sections/              # Page sections (Hero, Modules, Testimonials, 3D scenes, ...)
+│   └── ui/                    # Custom cursor, loading screen, scroll progress, logo
+├── lib/utils.ts
+└── public/images/
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Run it locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+git clone https://github.com/huzaifashamsi05/Oxilah.git
+cd Oxilah
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open [http://localhost:3000](http://localhost:3000).
 
-## Learn More
+To test the contact form end-to-end, add a `.env.local` with a Resend API key:
 
-To learn more about Next.js, take a look at the following resources:
+```
+RESEND_API_KEY=your_resend_api_key
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Without it, `/api/contact` will still validate the submitted fields but the email send will fail — the sender/recipient addresses in `app/api/contact/route.ts` are placeholders (`onboarding@resend.dev` → `hello@oxilah.com`) meant to be swapped for a verified domain in production.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Other scripts
 
-## Deploy on Vercel
+```bash
+npm run build   # production build
+npm run start   # run the production build
+npm run lint    # next lint
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+More of my work: [github.com/huzaifashamsi05](https://github.com/huzaifashamsi05) · [Portfolio](https://portfolio-showcase-api-server-gilt.vercel.app)
